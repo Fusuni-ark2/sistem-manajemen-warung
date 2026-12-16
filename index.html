@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOKO GUMAI BERLIAN | Retail Management</title>
+<style>
+:root{--emerald:#123d35;--green:#21866d;--mint:#eaf3ee;--gold:#d6b56d;--bg:#f4f7f4;--ink:#1e2b25;--muted:#718078;--line:#e1e9e3;--white:#fff;--red:#c84d4d;--amber:#b27b27;--shadow:0 8px 24px #163d2d0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+.login{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:white}.login-brand{background:linear-gradient(145deg,#0e302a,#1d6551);color:white;display:flex;flex-direction:column;justify-content:center;padding:9vw}.brand-mark{width:58px;height:58px;border-radius:17px;background:var(--gold);color:var(--emerald);display:grid;place-items:center;font-weight:900;font-size:21px;margin-bottom:22px}.login-brand h1{font-size:34px;line-height:1.1;margin:0}.login-brand h1 span{color:var(--gold)}.login-brand p{color:#d2e3db;max-width:390px}.login-panel{display:grid;place-items:center;padding:28px}.login-card{width:min(390px,100%)}.login-card h2{font-size:27px;margin:0 0 5px}.muted{color:var(--muted)}.demo-hint{background:#f1f6f2;padding:12px;border-radius:10px;font-size:12px;margin-top:18px}
+.app{min-height:100vh;display:grid;grid-template-columns:252px 1fr}.sidebar{background:var(--emerald);color:#e5f0ea;padding:20px 14px;display:flex;flex-direction:column;min-height:100vh}.brand{display:flex;align-items:center;gap:10px;padding:5px 8px 22px}.brand .brand-mark{width:40px;height:40px;border-radius:12px;font-size:15px;margin:0}.brand strong{display:block;letter-spacing:.7px}.brand small{color:var(--gold);font-weight:700;letter-spacing:2px}.nav-label{font-size:10px;color:#9bb9aa;letter-spacing:1.4px;padding:10px 12px 7px}.nav{display:flex;flex-direction:column;gap:4px}.nav button{width:100%;text-align:left;padding:10px 12px;border-radius:9px;background:transparent;color:#d8e7df;font-size:13px}.nav button:hover,.nav button.active{background:var(--green);color:white}.sidebar-foot{margin-top:auto;padding:16px 10px 4px;color:#9bb9aa;font-size:11px}
+.main{min-width:0}.topbar{height:76px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}.top-title strong{font-size:18px}.top-title small{display:block;color:var(--muted);font-size:11px}.top-actions{display:flex;align-items:center;gap:12px}.role-pill{background:var(--emerald);color:white;border-radius:30px;padding:7px 13px;font-size:10px;font-weight:800;letter-spacing:.7px}.avatar{width:34px;height:34px;border-radius:50%;background:var(--mint);color:var(--emerald);display:grid;place-items:center;font-weight:800}
+.content{padding:25px 28px 45px;max-width:1600px;margin:auto}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:20px}.page-head h1{font-size:23px;margin:0}.page-head p{color:var(--muted);margin:3px 0 0;font-size:12px}
+.grid{display:grid;gap:15px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.metric{padding:17px}.metric .label{color:var(--muted);font-size:11px;font-weight:600}.metric strong{display:block;font-size:23px;color:var(--emerald);margin:7px 0 3px}.metric small{font-size:10px;color:var(--muted)}.two-col{grid-template-columns:1.5fr 1fr}.panel{padding:17px;margin-bottom:16px;min-width:0}.panel h3{margin:0 0 14px;font-size:15px}.panel-sub{font-size:11px;color:var(--muted);margin-top:-10px;margin-bottom:12px}
+.btn{padding:9px 13px;border-radius:8px;background:var(--emerald);color:white;font-size:12px;font-weight:700}.btn:hover{background:#1d5c4d}.btn.secondary{background:#edf4ef;color:var(--emerald)}.btn.gold{background:var(--gold);color:#24382f}.btn.danger{background:#fff0f0;color:var(--red)}.btn.small{padding:6px 9px;font-size:11px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;background:#edf4ef;color:#52675c;font-size:10px;letter-spacing:.3px;padding:11px 10px}td{padding:11px 10px;border-bottom:1px solid #edf1ed;font-size:12px}tr:last-child td{border-bottom:0}.status{display:inline-block;padding:4px 8px;border-radius:20px;background:#e8f5ed;color:#23764d;font-size:10px;font-weight:700}.status.warn{background:#fff4df;color:#9a681c}.status.bad{background:#ffeded;color:#b53d3d}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}.field label{font-size:11px;font-weight:700;color:#52675c}.field input,.field select,.field textarea,.search{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 11px;background:white;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.search:focus{border-color:var(--green);box-shadow:0 0 0 3px #21866d18}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.form-actions{display:flex;gap:8px;margin-top:8px}
+.chart{height:190px;display:flex;align-items:end;gap:15px;padding:12px 6px 0;border-bottom:1px solid var(--line)}.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:end}.bar{width:min(35px,75%);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#42a889,#1d715b);min-height:8px}.bar.gold{background:linear-gradient(180deg,#e7cf96,#c39b4d)}.bar-wrap small{font-size:10px;color:var(--muted)}
+.alert-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #edf1ed;font-size:12px}.alert-item:last-child{border:0}.alert-item small{display:block;color:var(--muted)}
+.pos-layout{display:grid;grid-template-columns:1.45fr .8fr;gap:16px}.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.product-tile{border:1px solid var(--line);border-radius:10px;padding:12px}.product-tile strong{font-size:12px;display:block}.product-tile small{color:var(--muted)}.product-tile .price{color:var(--green);font-weight:800;margin:7px 0}.cart-line{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.total-line{display:flex;justify-content:space-between;padding:7px 0}.total-line.grand{font-size:18px;font-weight:800;color:var(--emerald);border-top:1px solid var(--line);margin-top:8px;padding-top:14px}
+.modal-backdrop{position:fixed;inset:0;background:#0c211ccc;display:grid;place-items:center;padding:18px;z-index:20}.modal{background:white;border-radius:15px;padding:22px;width:min(570px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-head h3{margin:0}.close{background:#edf4ef;color:var(--emerald);border-radius:7px;padding:5px 9px}
+.mobile-nav{display:none}.toast{position:fixed;right:22px;bottom:22px;background:var(--emerald);color:white;padding:12px 17px;border-radius:9px;z-index:50;box-shadow:var(--shadow)}
+
+.report-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end}.report-kpi{grid-template-columns:repeat(4,minmax(0,1fr))}.report-note{font-size:11px;color:var(--muted);line-height:1.6}.report-summary{max-width:760px;margin-left:auto}.report-summary td:last-child{text-align:right;font-weight:700}.report-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.report-filter{grid-template-columns:1fr 1fr}.report-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.login{grid-template-columns:1fr}.login-brand{padding:38px 28px}.login-brand h1{font-size:27px}.login-brand p{margin-bottom:0}.login-panel{padding:32px 22px}.app{display:block}.sidebar{display:none}.topbar{height:64px;padding:0 15px}.top-title strong{font-size:15px}.content{padding:19px 14px 85px}.page-head h1{font-size:20px}.metrics{gap:9px}.metric{padding:13px}.metric strong{font-size:18px}.metric .label{font-size:10px}.pos-layout{grid-template-columns:1fr}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:1fr}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);z-index:8;justify-content:flex-start;gap:4px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.mobile-nav button{background:white;color:var(--muted);font-size:10px;display:flex;flex:0 0 auto;min-width:66px;max-width:112px;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 8px}.mobile-nav button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}.mobile-nav button.active{color:var(--green);font-weight:800;background:#edf6f0;border-radius:9px}.role-pill{font-size:9px}.avatar{width:30px;height:30px}.chart{gap:8px}.panel{padding:13px}.page-head{margin-bottom:15px}}
+.purchase-line{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.purchase-head{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;font-size:12px;color:var(--muted);padding:10px 0}@media(max-width:650px){.purchase-line,.purchase-head{grid-template-columns:1fr 1fr}.purchase-line>div{grid-column:1/-1}}
+/* Visual refresh: responsive web application */
+:root{
+ --emerald:#103d34;--green:#21866d;--mint:#e8f3ed;--gold:#d8b66e;
+ --bg:#f3f6f3;--ink:#1b2b24;--muted:#738078;--line:#e3ebe5;
+ --shadow:0 10px 28px rgba(16,61,52,.07)
+}
+body{background:linear-gradient(180deg,#f7faf7 0%,#f0f4f1 100%);letter-spacing:.005em}
+.app{grid-template-columns:264px minmax(0,1fr)}
+.sidebar{background:linear-gradient(165deg,#0c3029 0%,#124638 55%,#10382f 100%);padding:24px 16px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{padding:5px 10px 28px}.brand-mark{box-shadow:0 5px 16px #0002}
+.nav-label{margin:4px 0 9px;font-weight:800}
+.nav{gap:6px}.nav button{padding:11px 13px;border:1px solid transparent;transition:background .18s ease,transform .18s ease}
+.nav button:hover{transform:translateX(2px);background:#ffffff12}
+.nav button.active{background:linear-gradient(100deg,#25866d,#1c715c);box-shadow:inset 3px 0 0 var(--gold),0 5px 14px #061f1933}
+.sidebar-foot{border-top:1px solid #ffffff18;margin-top:24px;padding-top:18px}
+.topbar{height:78px;padding:0 clamp(18px,3vw,42px);box-shadow:0 2px 12px #173d2b08}
+.top-title strong{font-size:17px;letter-spacing:-.02em}
+.content{padding:clamp(18px,2.6vw,34px) clamp(16px,3vw,40px) 52px}
+.page-head{align-items:center;margin-bottom:23px}
+.page-head h1{font-size:clamp(21px,2vw,27px);letter-spacing:-.035em;color:#173d32}
+.page-head p{font-size:12px;line-height:1.65;max-width:620px}
+.metric,.panel{border:1px solid #e5ece6;border-radius:17px;box-shadow:0 7px 22px rgba(16,61,52,.045)}
+.metric{position:relative;overflow:hidden;padding:19px 20px;transition:transform .18s ease,box-shadow .18s ease}
+.metric:after{content:"";position:absolute;width:78px;height:78px;border-radius:50%;right:-24px;top:-29px;background:linear-gradient(145deg,#e8f3ed,#f8f4e9);opacity:.9}
+.metric .label{position:relative;z-index:1;font-size:11px;letter-spacing:.02em}
+.metric strong{position:relative;z-index:1;font-size:clamp(20px,2vw,25px);letter-spacing:-.035em}
+.metric small{position:relative;z-index:1}
+.metric:hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(16,61,52,.09)}
+.panel{padding:20px;margin-bottom:18px}
+.panel h3{font-size:14px;letter-spacing:-.01em;color:#1b4035}
+.btn{border-radius:10px;padding:10px 15px;box-shadow:0 3px 8px #103d3410;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 13px #103d3420}
+.btn.secondary{background:#edf5ef;border:1px solid #e0ebe3}
+.btn.gold{box-shadow:0 3px 10px #d8b66e33}
+.table-wrap{border:1px solid #edf1ed;border-radius:12px;overflow:auto}
+table{min-width:620px}
+th{background:#f0f6f1;color:#4e675b;padding:13px 12px;font-size:10px}
+td{padding:13px 12px;font-size:12px}
+tbody tr:hover{background:#fbfdfb}
+.status{padding:5px 9px}
+.field input,.field select,.field textarea,.search{border-radius:10px;padding:11px 12px;background:#fcfdfc}
+.product-tile{border-radius:13px;padding:14px;background:linear-gradient(160deg,#fff,#fbfdfb);transition:border .15s ease,transform .15s ease,box-shadow .15s ease}
+.product-tile:hover{border-color:#9bc8b2;transform:translateY(-2px);box-shadow:0 7px 18px #103d3410}
+.modal{border-radius:19px;padding:24px}
+.modal-head{padding-bottom:13px;border-bottom:1px solid var(--line)}
+.mobile-nav{box-shadow:0 -6px 24px rgba(16,61,52,.08);border-top:1px solid #e2ebe4;backdrop-filter:blur(14px);background:rgba(255,255,255,.97)}
+.mobile-nav button{border-radius:11px;min-width:76px;padding:6px 9px;font-size:10px}
+.mobile-nav button.active{color:#145b48;background:#e9f4ed;box-shadow:inset 0 0 0 1px #d7e9dc}
+.toast{border:1px solid #ffffff24}
+@media(max-width:1100px){
+ .app{grid-template-columns:225px minmax(0,1fr)}
+ .content{padding-left:22px;padding-right:22px}
+}
+@media(max-width:760px){
+ body{background:#f3f6f3}
+ .app{display:block;min-height:100vh}
+ .topbar{height:66px;padding:0 14px}
+ .top-title strong{font-size:14px}
+ .top-title small{font-size:10px}
+ .top-actions{gap:7px}
+ .content{padding:17px 13px calc(98px + env(safe-area-inset-bottom))}
+ .page-head{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:16px}
+ .page-head>div:last-child{width:100%}
+ .page-head>div:last-child .btn{width:100%}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .metric{padding:13px 12px;border-radius:14px}
+ .metric strong{font-size:17px;overflow-wrap:anywhere}
+ .metric .label{font-size:10px}
+ .metric small{font-size:9px}
+ .panel{padding:14px;border-radius:15px;margin-bottom:13px}
+ .panel h3{font-size:13px;margin-bottom:11px}
+ .pos-layout{grid-template-columns:minmax(0,1fr)}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .product-tile{padding:11px;border-radius:12px}
+ .product-tile strong{font-size:11px}
+ .product-tile .price{font-size:12px}
+ .form-grid{grid-template-columns:minmax(0,1fr)}
+ .report-filter{grid-template-columns:1fr}
+ .report-actions .btn{flex:1}
+ .mobile-nav{padding:7px 8px calc(7px + env(safe-area-inset-bottom));gap:5px}
+ .mobile-nav button{min-width:73px;max-width:100px}
+ .table-wrap{border-radius:10px}
+ .modal-backdrop{padding:10px;align-items:end}
+ .modal{width:100%;max-height:88vh;border-radius:19px 19px 12px 12px;padding:18px}
+ .toast{left:14px;right:14px;bottom:calc(78px + env(safe-area-inset-bottom));text-align:center}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .two-col{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<section id="loginView" class="login">
+ <div class="login-brand"><div class="brand-mark">GB</div><h1>TOKO GUMAI<br><span>BERLIAN</span></h1><p>Retail Management System — kelola transaksi, persediaan, dan operasional toko dalam satu sistem.</p></div>
+ <div class="login-panel"><form class="login-card" id="loginForm"><h2>Selamat Datang</h2><div class="muted" style="margin-bottom:22px">Masuk untuk melanjutkan ke sistem toko.</div>
+ <div class="field"><label>Username</label><input id="username" required placeholder="Masukkan username" autocomplete="username"></div>
+ <div class="field"><label>Password</label><input id="password" type="password" required placeholder="Masukkan password" autocomplete="current-password"></div>
+ <button class="btn" style="width:100%;padding:12px">Masuk ke Sistem</button>
+ <div class="demo-hint"><b>Akun login individual</b><br>Gunakan username dan password yang diberikan. Hak akses ditentukan oleh akun, bukan pilihan role.</div>
+ </form></div>
+</section>
+<section id="appView" class="app hidden">
+ <aside class="sidebar"><div class="brand"><div class="brand-mark">GB</div><div><strong>TOKO GUMAI</strong><small>BERLIAN</small></div></div><div class="nav-label">MENU UTAMA</div><nav class="nav" id="sideNav"></nav><div class="sidebar-foot">Jaringan lokal • LAN<br>Prototype Web v1.0</div></aside>
+ <main class="main"><header class="topbar"><div class="top-title"><strong id="topTitle">Dashboard</strong><small id="topSub">Ringkasan operasional toko</small></div><div class="top-actions"><span id="rolePill" class="role-pill">ADMIN</span><div class="avatar" id="avatar">A</div><button class="btn secondary small" id="logoutBtn">Keluar</button></div></header><div class="content" id="pageContent"></div></main>
+ <nav class="mobile-nav" id="mobileNav"></nav>
+</section>
+<div id="modalRoot"></div><div id="toastRoot"></div>
+<script>
+const menus={
+ Admin:[["Dashboard","▦"],["Kasir / POS","▣"],["Data Barang","▤"],["Kategori","▧"],["Supplier","♧"],["Pembelian","⇧"],["Barang Masuk","↓"],["Barang Keluar","↑"],["Pengeluaran","−"],["Riwayat Transaksi","◷"],["Laporan","▥"]],
+ Owner:[["Dashboard Owner","▦"],["Initial Setup","⚙"],["Monitoring Penjualan","↗"],["Monitoring Keuangan","◇"],["Persediaan","▤"],["Data Barang","▤"],["Supplier & Pembelian","⇧"],["Pengeluaran","−"],["Riwayat Transaksi","▧"],["Manajemen Admin","♙"],["Riwayat Aktivitas","◷"],["Laporan","▥"]]
+};
+let currentRole="Admin",currentPage="Dashboard",cart=[],sales=[
+ {id:"INV-001",date:"09/12/2026 09:15",admin:"Admin 01",total:185000,method:"Tunai",status:"Selesai",items:[{sku:"BRG-001",name:"Beras Premium 5kg",qty:2,price:68000,cost:58000},{sku:"BRG-002",name:"Minyak Goreng 1L",qty:1,price:18500,cost:15500},{sku:"BRG-004",name:"Mi Instan",qty:3,price:3500,cost:2800},{sku:"BRG-005",name:"Air Mineral 600ml",qty:5,price:4000,cost:3000}]},
+ {id:"INV-002",date:"09/12/2026 10:20",admin:"Admin 01",total:92500,method:"QRIS",status:"Selesai",items:[{sku:"BRG-001",name:"Beras Premium 5kg",qty:1,price:68000,cost:58000},{sku:"BRG-004",name:"Mi Instan",qty:7,price:3500,cost:2800}]},
+ {id:"INV-003",date:"09/12/2026 11:04",admin:"Admin 02",total:310000,method:"Transfer",status:"Selesai",items:[{sku:"BRG-001",name:"Beras Premium 5kg",qty:3,price:68000,cost:58000},{sku:"BRG-002",name:"Minyak Goreng 1L",qty:4,price:18500,cost:15500},{sku:"BRG-004",name:"Mi Instan",qty:8,price:3500,cost:2800},{sku:"BRG-005",name:"Air Mineral 600ml",qty:1,price:4000,cost:3000}]}
+];
+let products=[
+ {sku:"BRG-001",name:"Beras Premium 5kg",category:"Sembako",cost:58000,price:68000,stock:42,min:10},
+ {sku:"BRG-002",name:"Minyak Goreng 1L",category:"Sembako",cost:15500,price:18500,stock:8,min:10},
+ {sku:"BRG-003",name:"Gula Pasir 1kg",category:"Sembako",cost:14500,price:17000,stock:0,min:10},
+ {sku:"BRG-004",name:"Mi Instan",category:"Makanan",cost:2800,price:3500,stock:120,min:20},
+ {sku:"BRG-005",name:"Air Mineral 600ml",category:"Minuman",cost:3000,price:4000,stock:65,min:15},
+ {sku:"BRG-006",name:"Kopi Sachet",category:"Minuman",cost:1500,price:2000,stock:95,min:20}
+];
+let categories=["Sembako","Makanan","Minuman","Kebutuhan Rumah"],suppliers=[
+ {code:"SUP-001",name:"CV Sumber Rezeki",phone:"0812-xxx",address:"Lahat"},
+ {code:"SUP-002",name:"PT Niaga Makmur",phone:"0813-xxx",address:"Palembang"}
+],expenses=[{date:"09/12/2026",category:"Transportasi",note:"Pengiriman barang",amount:150000},{date:"08/12/2026",category:"Listrik",note:"Tagihan listrik",amount:200000}],admins=[{name:"Admin 01",username:"admin01",status:"Aktif"},{name:"Admin 02",username:"admin02",status:"Aktif"}],activity=[],purchases=[];
+
+const DB_VERSION=1;
+const API_URL=new URL("api/db.php",window.location.href).toString();
+let apiConnected=false,serverRevision=0,databaseConflict=false,csrfTokenValue="";
+function databaseSnapshot(){return {schema:"toko-gumai-berlian",version:DB_VERSION,exportedAt:new Date().toISOString(),products,categories,suppliers,expenses,admins,sales,purchases,activity};}
+function apiRequest(method,payload=null){
+ try{
+  if(method==="POST"&&!csrfTokenValue)refreshCsrfToken();
+  const xhr=new XMLHttpRequest();xhr.open(method,API_URL,false);xhr.setRequestHeader("Accept","application/json");
+  if(method==="POST"){xhr.setRequestHeader("Content-Type","application/json");if(csrfTokenValue)xhr.setRequestHeader("X-CSRF-Token",csrfTokenValue);}
+  xhr.send(payload===null?null:JSON.stringify(payload));
+  let result={};try{result=JSON.parse(xhr.responseText||"{}")}catch(_){}
+  if(xhr.status<200||xhr.status>=300)return {ok:false,error:result.error||("HTTP "+xhr.status),status:xhr.status,conflict:xhr.status===409};
+  apiConnected=true;return result;
+ }catch(err){apiConnected=false;console.error("API TOKO GUMAI BERLIAN:",err);return {ok:false,error:err.message}}
+}
+function saveDatabase(operation="save"){
+ if(databaseConflict){toast("Data server berubah. Muat ulang halaman sebelum menyimpan perubahan baru.");return false;}
+ const payload=databaseSnapshot();payload.expectedRevision=serverRevision;payload.operation=operation;
+ const result=apiRequest("POST",payload);
+ if(!result.ok){if(result.conflict){databaseConflict=true;toast("Konflik data: Admin/Owner lain sudah menyimpan perubahan. Muat ulang halaman.");}console.error("Data belum tersimpan ke server JSON:",result.error);return false;}
+ serverRevision=Number(result.revision||serverRevision+1);return true;
+}
+function loadDatabase(){
+ const result=apiRequest("GET");
+ if(!result.ok){console.warn("Backend belum terhubung. Jalankan melalui XAMPP/localhost.");return false;}
+ serverRevision=Number(result.revision||0);databaseConflict=false;
+ if(!result.exists)return false;
+ const d=result.data;
+ if(d.schema!=="toko-gumai-berlian"||!Array.isArray(d.products)||!Array.isArray(d.sales))throw new Error("Format database server tidak dikenali");
+ products=d.products;if(Array.isArray(d.categories))categories=d.categories;if(Array.isArray(d.suppliers))suppliers=d.suppliers;
+ if(Array.isArray(d.expenses))expenses=d.expenses;if(Array.isArray(d.admins))admins=d.admins;
+ if(Array.isArray(d.purchases))purchases=d.purchases;if(Array.isArray(d.activity))activity=d.activity;
+ return true;
+}
+function exportDatabaseJSON(){
+ if(currentRole!=="Owner")return toast("Akses ditolak: backup hanya dapat dilakukan Owner.");
+ const blob=new Blob([JSON.stringify(databaseSnapshot(),null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;
+ a.download="backup-toko-gumai-berlian-"+new Date().toISOString().slice(0,10)+".json";
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast("Backup JSON berhasil dibuat");
+}
+function importDatabaseJSON(input){
+ if(currentRole!=="Owner"){input.value="";return toast("Akses ditolak: impor hanya dapat dilakukan Owner.");}
+ const file=input.files&&input.files[0];if(!file)return;const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const d=JSON.parse(reader.result);
+   const keys=["products","categories","suppliers","expenses","admins","sales","purchases","activity"];
+   if(d.schema!=="toko-gumai-berlian"||keys.some(k=>!Array.isArray(d[k])))throw new Error("Struktur file JSON tidak sesuai");
+   if(!confirm("Impor akan mengganti seluruh data prototype pada browser ini. Lanjutkan?")){input.value="";return}
+   products=d.products;categories=d.categories;suppliers=d.suppliers;expenses=d.expenses;admins=d.admins;sales=d.sales;purchases=d.purchases;activity=d.activity;
+   if(!saveDatabase("import"))throw new Error("Gagal menyimpan ke server JSON. Periksa koneksi Apache dan izin folder data.");
+   cart=[];closeModal();render();toast("Data JSON berhasil diimpor");
+  }catch(err){alert("Gagal mengimpor JSON: "+err.message)}input.value="";
+ };
+ reader.onerror=()=>{alert("File JSON gagal dibaca");input.value=""};reader.readAsText(file);
+}
+function setupRequest(body=null){
+ const xhr=new XMLHttpRequest();xhr.open(body?"POST":"GET","api/setup.php",false);xhr.setRequestHeader("Accept","application/json");
+ if(body){if(!csrfTokenValue)refreshCsrfToken();xhr.setRequestHeader("Content-Type","application/json");xhr.setRequestHeader("X-CSRF-Token",csrfTokenValue);}
+ xhr.send(body?JSON.stringify(body):null);let r={};try{r=JSON.parse(xhr.responseText||"{}")}catch(_){}
+ if(xhr.status<200||xhr.status>=300)throw new Error(r.error||("HTTP "+xhr.status));return r;
+}
+function initialSetupPage(){
+ if(currentRole!=="Owner")return pageHead("Initial Setup","Akses khusus Owner")+panel("Akses ditolak","Menu ini hanya dapat diakses Owner.");
+ let state;try{state=setupRequest().state||{status:"not_started"};}catch(e){return pageHead("Initial Setup","Persiapan operasional sebelum toko digunakan")+panel("Status tidak tersedia",esc(e.message));}
+ const counts=state.cleared_counts||{};
+ if(state.status==="live")return pageHead("Initial Setup","Status persiapan toko")+panel("Go-Live sudah aktif",`<p class="report-note">Sistem telah diaktifkan pada <b>${esc(state.activated_at||"—")}</b>. Initial Setup dikunci dan tidak dapat dijalankan ulang melalui aplikasi.</p><p>Backup pra-Go-Live: <code>${esc(state.backup_file||"—")}</code></p><p>Audit Log pra-Go-Live diarsipkan di <code>${esc(state.audit_archive||"—")}</code>.</p>`);
+ if(state.status==="prepared")return pageHead("Initial Setup","Tahap akhir sebelum sistem digunakan secara operasional")+
+ panel("1. Data demo sudah dibersihkan",`<p>Jumlah data yang dipindahkan dari database aktif:</p><ul><li>Transaksi: ${Number(counts.transaksi||0)}</li><li>Pembelian: ${Number(counts.pembelian||0)}</li><li>Pengeluaran: ${Number(counts.pengeluaran||0)}</li><li>Aktivitas lokal: ${Number(counts.aktivitas_lokal||0)}</li></ul><p class="report-note">Master barang, kategori, supplier, akun, dan stok dipertahankan. Audit Log lama telah diarsipkan.</p><p><b>Backup:</b> <code>${esc(state.backup_file||"—")}</code></p>`)+
+ panel("2. Verifikasi data sebelum Go-Live",`<p>Periksa dan perbarui stok melalui menu <b>Data Barang</b> berdasarkan hasil hitung fisik. Pastikan nama barang, harga modal, harga jual, kategori, supplier, dan akun Admin juga sudah benar.</p><div class="report-note">Stok saat ini tidak diubah otomatis oleh Initial Setup. Jangan aktifkan Go-Live sebelum stok fisik dan data master diverifikasi.</div><div class="field" style="margin-top:14px"><label>Ketik AKTIFKAN TOKO untuk mengunci Initial Setup</label><input id="goLiveConfirm" placeholder="AKTIFKAN TOKO"></div><button class="btn" onclick="activateGoLive()">Aktifkan Go-Live</button>`);
+ return pageHead("Initial Setup","Persiapan satu kali sebelum operasional resmi")+
+ panel("Sebelum memulai",`<p>Proses ini akan membuat backup server, mengarsipkan Audit Log development, lalu mengosongkan transaksi, pembelian, pengeluaran, dan aktivitas lokal uji coba.</p><p><b>Tidak dihapus:</b> akun Owner/Admin, master barang, kategori, supplier, dan stok yang saat ini tersimpan.</p><p class="report-note">Pastikan data development memang tidak dibutuhkan lagi di database aktif. Backup tambahan dari luar folder aplikasi tetap disarankan.</p><ul><li>Backup database dan audit dibuat otomatis di <code>data/backups/</code>.</li><li>Stok harus diperiksa dan disesuaikan secara manual melalui Data Barang.</li><li>Setelah Go-Live, fitur Initial Setup terkunci.</li></ul><button class="btn danger" onclick="prepareInitialSetup()">Mulai Persiapan Awal</button>`);
+}
+function prepareInitialSetup(){
+ if(currentRole!=="Owner")return toast("Akses ditolak.");
+ if(!confirm("Lanjutkan? Database aktif akan dibersihkan dari transaksi, pembelian, pengeluaran, dan aktivitas uji coba. Backup server akan dibuat terlebih dahulu."))return;
+ try{const r=setupRequest({action:"prepare"});serverRevision=0;databaseConflict=false;if(!loadDatabase())throw new Error("Database hasil persiapan tidak dapat dimuat ulang.");render();toast(r.message||"Persiapan awal selesai.");}
+ catch(e){toast("Persiapan gagal: "+e.message);}
+}
+function activateGoLive(){
+ const confirmation=document.getElementById("goLiveConfirm")?.value||"";
+ if(confirmation.trim().toUpperCase()!=="AKTIFKAN TOKO")return toast("Ketik persis: AKTIFKAN TOKO.");
+ if(!confirm("Aktifkan Go-Live? Initial Setup akan dikunci dan tidak bisa dijalankan ulang dari aplikasi."))return;
+ try{const r=setupRequest({action:"activate",confirmation});render();toast(r.message||"Go-Live aktif.");}
+ catch(e){toast("Aktivasi gagal: "+e.message);}
+}
+// Database dimuat setelah autentikasi berhasil agar data tidak dibaca sebelum login.
+
+const rupiah=n=>"Rp "+Number(n||0).toLocaleString("id-ID");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(msg){const root=document.getElementById("toastRoot");root.innerHTML=`<div class="toast">${esc(msg)}</div>`;setTimeout(()=>root.innerHTML="",2400)}
+function log(action,object){activity.unshift({time:new Date().toLocaleString("id-ID"),user:currentUser?(currentUser.name+" ("+currentUser.username+")"):currentRole,action,object});saveDatabase();}
+function status(s){let c=s==="Habis"||s==="Nonaktif"?"bad":s==="Menipis"||s==="Menunggu"?"warn":"";return `<span class="status ${c}">${esc(s)}</span>`}
+function metric(label,value,note){return `<div class="metric"><div class="label">${label}</div><strong>${value}</strong><small>${note}</small></div>`}
+function table(headers,rows){return `<div class="table-wrap"><table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${headers.length}" class="muted">Belum ada data.</td></tr>`}</tbody></table></div>`}
+function panel(title,body,sub=""){return `<section class="panel"><h3>${title}</h3>${sub?`<div class="panel-sub">${sub}</div>`:""}${body}</section>`}
+function chart(title){let vals=[42,58,48,74,62,91,68],days=["Sen","Sel","Rab","Kam","Jum","Sab","Min"];return panel(title,`<div class="chart">${vals.map((v,i)=>`<div class="bar-wrap"><div class="bar ${i===5?"gold":""}" style="height:${v}%"></div><small>${days[i]}</small></div>`).join("")}</div>`,"Visualisasi ilustratif untuk data prototype")}
+function pageHead(title,desc,action=""){return `<div class="page-head"><div><h1>${title}</h1><p>${desc}</p></div>${action}</div>`}
+function btn(label,fn,kind=""){return `<button class="btn ${kind}" onclick="${fn}">${label}</button>`}
+function activityObjectCell(a){const sale=sales.find(s=>s.id===a.object);return sale?`<button class="btn secondary small" onclick="receipt('${sale.id}')">Preview ${esc(sale.id)}</button>`:esc(a.object||"—")}
+function render(){
+ document.getElementById("topTitle").textContent=currentPage;
+ document.getElementById("topSub").textContent=currentRole==="Admin"?"Operasional toko":"Monitoring dan manajemen toko";
+ document.getElementById("rolePill").textContent=currentRole.toUpperCase();document.getElementById("avatar").textContent=currentRole[0];
+ const nav=menus[currentRole];document.getElementById("sideNav").innerHTML=nav.map(([n,ic])=>`<button class="${n===currentPage?"active":""}" onclick="go('${n}')"><span style="display:inline-block;width:23px">${ic}</span>${n}</button>`).join("");
+document.getElementById("mobileNav").innerHTML=nav.map(([n,ic])=>`<button class="${n===currentPage?"active":""}" onclick="go('${n}')" aria-label="${n}" title="${n}"><b>${ic}</b><span>${n}</span></button>`).join("");
+ document.getElementById("pageContent").innerHTML=pages[currentPage]?pages[currentPage]():pages["Dashboard"]();
+}
+function go(p){
+ const allowed=menus[currentRole]||[];
+ if(!allowed.some(([name])=>name===p)){toast("Akses ditolak: menu ini khusus Owner.");return;}
+ currentPage=p;render();if(p==="Riwayat Aktivitas"&&currentRole==="Owner")loadServerAudit();window.scrollTo(0,0)
+}
+function openModal(title,body){document.getElementById("modalRoot").innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3>${title}</h3><button class="close" onclick="closeModal()">✕</button></div>${body}</div></div>`}
+function closeModal(){document.getElementById("modalRoot").innerHTML=""}
+function field(label,name,value="",type="text",extra=""){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${esc(value)}" ${extra} required></div>`}
+function selectField(label,name,opts,value=""){return `<div class="field"><label>${label}</label><select name="${name}">${opts.map(o=>`<option ${o===value?"selected":""}>${o}</option>`).join("")}</select></div>`}
+function showProductForm(idx=-1){let p=idx>=0?products[idx]:{sku:"BRG-"+String(products.length+1).padStart(3,"0"),name:"",category:categories[0],cost:0,price:0,stock:0,min:5};openModal(idx<0?"Tambah Barang":"Edit Barang",`<form onsubmit="saveProduct(event,${idx})"><div class="form-grid">${field("SKU","sku",p.sku)}${field("Nama Barang","name",p.name)}${selectField("Kategori","category",categories,p.category)}${field("Harga Modal / HPP","cost",p.cost||0,"number")}${field("Harga Jual","price",p.price,"number")}${field("Stok","stock",p.stock,"number")}${field("Stok Minimum","min",p.min,"number")}</div><div class="form-actions"><button class="btn">Simpan</button><button type="button" class="btn secondary" onclick="closeModal()">Batal</button></div></form>`)}
+function saveProduct(e,idx){e.preventDefault();let f=Object.fromEntries(new FormData(e.target));f.cost=+f.cost;f.price=+f.price;f.stock=+f.stock;f.min=+f.min;if(idx<0)products.push(f);else products[idx]=f;log(idx<0?"Tambah barang":"Ubah barang",f.sku);closeModal();render();toast("Data barang tersimpan (mode demo)")}
+function deleteProduct(i){if(confirm("Hapus produk ini dari data demo?")){let p=products.splice(i,1)[0];log("Hapus barang",p.sku);render();toast("Produk dihapus dari data demo")}}
+function productTable(){return table(["SKU","Nama Barang","Kategori","Harga Jual","Stok","Status","Aksi"],products.map((p,i)=>[p.sku,esc(p.name),p.category,rupiah(p.price),p.stock,status(p.stock===0?"Habis":p.stock<=p.min?"Menipis":"Tersedia"),`${btn("Edit",`showProductForm(${i})`,"secondary")} ${btn("Hapus",`deleteProduct(${i})`,"danger")}`]))}
+function addCategory(){openModal("Tambah Kategori",`<form onsubmit="event.preventDefault();let v=this.name.value.trim();if(v&&!categories.includes(v)){categories.push(v);log('Tambah kategori',v);closeModal();render();toast('Kategori ditambahkan')}"><div class="field"><label>Nama Kategori</label><input name="name" required></div><button class="btn">Simpan</button></form>`)}
+function addSupplier(){openModal("Tambah Supplier",`<form onsubmit="event.preventDefault();let f=Object.fromEntries(new FormData(this));suppliers.push({code:'SUP-'+String(suppliers.length+1).padStart(3,'0'),...f});log('Tambah supplier',f.name);closeModal();render();toast('Supplier ditambahkan')"><div class="form-grid">${field("Nama Supplier","name")}${field("Telepon","phone")}${field("Alamat","address")}</div><button class="btn">Simpan</button></form>`)}
+function addExpense(){openModal("Tambah Pengeluaran",`<form onsubmit="event.preventDefault();let f=Object.fromEntries(new FormData(this));f.amount=+f.amount;expenses.unshift({date:new Date().toLocaleDateString('id-ID'),...f});log('Tambah pengeluaran',f.category);closeModal();render();toast('Pengeluaran dicatat')"><div class="form-grid">${selectField("Kategori","category",["Listrik","Transportasi","Sewa","Gaji","Lainnya"])}${field("Nominal","amount",0,"number")}${field("Keterangan","note")}</div><button class="btn">Simpan</button></form>`)}
+function dashboard(owner=false){let salesTotal=sales.reduce((a,s)=>a+s.total,0),low=products.filter(p=>p.stock<=p.min).length;let m=owner?[
+ metric("Omzet",rupiah(15250000),"Periode berjalan"),metric("HPP",rupiah(10100000),"Estimasi biaya barang terjual"),metric("Laba Kotor",rupiah(5150000),"Omzet dikurangi HPP"),metric("Pengeluaran",rupiah(expenses.reduce((a,e)=>a+e.amount,0)),"Biaya operasional")
+]:[metric("Penjualan Hari Ini",rupiah(salesTotal),"Data transaksi demo"),metric("Transaksi",sales.length,"Transaksi tercatat"),metric("Jenis Produk",products.length,"Produk dalam demo"),metric("Stok Menipis",low,"Perlu pemeriksaan")];
+const dbActions=owner?`<div class="report-actions"><button class="btn secondary" onclick="exportDatabaseJSON()">Backup JSON</button><button class="btn secondary" onclick="document.getElementById('jsonImportInput').click()">Impor JSON</button><input id="jsonImportInput" type="file" accept=".json,application/json" class="hidden" onchange="importDatabaseJSON(this)"></div>`:"";
+return pageHead(owner?"Dashboard Owner":"Dashboard Admin","Ringkasan kondisi TOKO GUMAI BERLIAN",dbActions)+`<div class="grid metrics">${m.join("")}</div><div class="grid two-col">${chart(owner?"Tren Omzet":"Grafik Penjualan")} ${panel("Stok Perlu Perhatian",products.filter(p=>p.stock<=p.min).map(p=>`<div class="alert-item"><div><b>${esc(p.name)}</b><small>${p.sku}</small></div>${status(p.stock===0?"Habis":"Menipis")}</div>`).join("")||"Tidak ada stok kritis.")}</div>${panel("Aktivitas Terbaru",table(["Waktu","Pengguna","Aktivitas","Objek"],activity.slice(0,6).map(a=>[a.time,a.user,a.action,activityObjectCell(a)])))}${panel("Penyimpanan Prototype",`<p class="report-note">Data disimpan pada file JSON di server lokal XAMPP melalui API PHP. Gunakan Backup JSON secara berkala untuk memindahkan atau memulihkan data.</p><p class="report-note"><b>Batasan:</b> Admin dan Owner pada jaringan yang sama dapat mengakses data server yang sama jika aplikasi dijalankan melalui server XAMPP.</p>`)}`}
+const pages={
+ "Dashboard":()=>dashboard(false),
+ "Dashboard Owner":()=>dashboard(true),
+ "Initial Setup":()=>initialSetupPage(),
+ "Kasir / POS":()=>pageHead("Kasir / POS","Pilih produk, susun keranjang, dan proses pembayaran")+`<div class="pos-layout"><section class="panel"><h3>Pilih Produk</h3><input class="search" placeholder="Cari nama barang..." oninput="filterPOS(this.value)"><div id="posProducts" class="product-grid" style="margin-top:12px">${posTiles()}</div></section><section class="panel"><h3>Keranjang</h3><div id="cartLines">${cartHTML()}</div><div class="total-line grand"><span>Total</span><span>${rupiah(cartTotal())}</span></div><button class="btn" style="width:100%;margin-top:12px" onclick="checkout()">Proses Pembayaran</button></section></div>`,
+ "Data Barang":()=>pageHead("Data Barang","Kelola katalog, harga jual, dan persediaan produk",btn("+ Tambah Barang","showProductForm()"))+`<div class="grid metrics">${metric("Total Produk",products.length,"Produk terdaftar")}${metric("Stok Menipis",products.filter(p=>p.stock>0&&p.stock<=p.min).length,"Di bawah batas minimum")}${metric("Stok Habis",products.filter(p=>p.stock===0).length,"Perlu restock")}${metric("Kategori",categories.length,"Kategori aktif")}</div>${panel("Daftar Barang",productTable())}`,
+ "Kategori":()=>pageHead("Kategori Barang","Kelola pengelompokan produk toko",btn("+ Tambah Kategori","addCategory()"))+panel("Daftar Kategori",table(["Nama Kategori","Jumlah Produk","Status"],categories.map(c=>[c,products.filter(p=>p.category===c).length,status("Aktif")]))),
+ "Supplier":()=>pageHead("Data Supplier","Kelola pemasok dan informasi kontak",btn("+ Tambah Supplier","addSupplier()"))+panel("Daftar Supplier",table(["Kode","Nama Supplier","Telepon","Alamat"],suppliers.map(s=>[s.code,esc(s.name),s.phone,s.address]))),
+  "Pembelian":()=>purchasePage(), "Supplier & Pembelian":()=>purchasePage(), "Barang Masuk":()=>purchasePage(), "Barang Keluar":()=>stockOutPage(), "Pengeluaran":()=>pageHead("Pengeluaran Operasional","Catat dan pantau biaya operasional toko",btn("+ Tambah Pengeluaran","addExpense()"))+panel("Riwayat Pengeluaran",table(["Tanggal","Kategori","Keterangan","Nominal"],expenses.map(e=>[e.date,e.category,esc(e.note),rupiah(e.amount)]))),
+ "Riwayat Transaksi":()=>transactionHistoryPage(),
+ "Laporan":()=>reportPage(),
+ "Monitoring Penjualan":()=>pageHead("Monitoring Penjualan","Analisis omzet dan transaksi berdasarkan periode")+`<div class="grid metrics">${metric("Omzet",rupiah(15250000),"Periode ilustratif")}${metric("Transaksi",sales.length,"Data demo")}${metric("Rata-rata",rupiah(15250000/Math.max(sales.length,1)),"Nilai rata-rata")}${metric("Produk Terjual","1.245","Angka ilustratif")}</div>${chart("Tren Penjualan")}${panel("Produk Terlaris",table(["Produk","Unit Terjual","Omzet"],[["Mi Instan","320",rupiah(1120000)],["Air Mineral","210",rupiah(840000)],["Minyak Goreng","145",rupiah(2682500)]]))}`,
+ "Monitoring Keuangan":()=>pageHead("Monitoring Keuangan","Pantau omzet, HPP, laba kotor, dan biaya operasional")+`<div class="grid metrics">${metric("Omzet",rupiah(15250000),"Ilustratif")}${metric("HPP",rupiah(10100000),"Ilustratif")}${metric("Laba Kotor",rupiah(5150000),"Omzet − HPP")}${metric("Laba Operasional",rupiah(4000000),"Setelah biaya")}</div>${chart("Pendapatan dan Pengeluaran")}${panel("Rincian Keuangan",table(["Komponen","Nominal"],[["Omzet",rupiah(15250000)],["HPP",rupiah(10100000)],["Laba Kotor",rupiah(5150000)],["Pengeluaran",rupiah(1150000)],["Laba Operasional",rupiah(4000000)]]))}`,
+ "Persediaan":()=>pageHead("Monitoring Persediaan","Pantau stok, batas minimum, dan kebutuhan restock")+panel("Status Persediaan",productTable()),
+ "Manajemen Admin":()=>adminManagementPage(),
+ "Riwayat Aktivitas":()=>auditLogPage()
+};
+
+
+let auditPageNumber=1,auditPageSize=10,auditSortOrder="newest";
+let serverAuditRows=[];
+let auditServerError="";
+function auditEpoch(value){
+ const raw=String(value||"").trim();
+ if(!raw)return 0;
+ const iso=Date.parse(raw);
+ if(Number.isFinite(iso))return iso;
+ const m=raw.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})[, ]+([0-2]?\d)[:.](\d{2})(?:[:.](\d{2}))?/);
+ if(!m)return 0;
+ return new Date(Number(m[3]),Number(m[2])-1,Number(m[1]),Number(m[4]),Number(m[5]),Number(m[6]||0)).getTime();
+}
+function auditDisplayTime(event){
+ // Server timestamps are authoritative. Convert old records (including +01:00 offsets) to WIB.
+ if(event.timestamp){
+  const d=new Date(event.timestamp);
+  if(!Number.isNaN(d.getTime()))return new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(d).replace(/\./g,':').replace(',', ',');
+ }
+ return event.time||event.timestamp||'-';
+}
+function getAuditRows(){
+ const legacy=(Array.isArray(activity)?activity:[]).map(a=>({...a,_epoch:auditEpoch(a.timestamp||a.time||a.date)}));
+ const server=serverAuditRows.map(e=>({
+  time:auditDisplayTime(e), user:e.user||e.username||'-',
+  action:e.action||'-', object:e.object||'-', _server:true,
+  _epoch:auditEpoch(e.timestamp||e.time)
+ }));
+ return [...legacy,...server].sort((a,b)=>{
+  const delta=(a._epoch||0)-(b._epoch||0);
+  if(delta!==0)return auditSortOrder==='oldest'?delta:-delta;
+  return auditSortOrder==='oldest'?String(a.time||'').localeCompare(String(b.time||'')):String(b.time||'').localeCompare(String(a.time||''));
+ });
+}
+async function loadServerAudit(){
+ if(currentRole!=="Owner")return;
+ try{
+  const response=await fetch("api/audit.php",{method:"GET",credentials:"same-origin",cache:"no-store",headers:{"Accept":"application/json"}});
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok||!payload.ok)throw new Error(payload.error||`HTTP ${response.status}`);
+  serverAuditRows=Array.isArray(payload.events)?payload.events:[];
+  auditServerError="";
+ }catch(err){
+  auditServerError=err?.message||"Gagal mengambil audit server.";
+  console.error("Audit server tidak dapat dimuat:",err);
+ }
+ if(currentPage==="Riwayat Aktivitas")renderAuditOnly();
+}
+function auditLogPage(){
+ const rows=getAuditRows();
+ const users=[...new Set(rows.map(a=>String(a.user||"Tidak diketahui")))];
+ const actions=[...new Set(rows.map(a=>String(a.action||"Aktivitas"))) ];
+ const q=(document.getElementById("auditSearch")?.value||"").toLowerCase().trim();
+ const uf=document.getElementById("auditUserFilter")?.value||"";
+ const af=document.getElementById("auditActionFilter")?.value||"";
+ const from=document.getElementById("auditFrom")?.value||"";
+ const to=document.getElementById("auditTo")?.value||"";
+ const filtered=rows.filter(a=>{
+  const hay=[a.user,a.action,a.object,a.time].join(" ").toLowerCase();
+  let d="";
+  const raw=String(a.time||"");
+  const m=raw.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if(m)d=`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;
+  return (!q||hay.includes(q))&&(!uf||String(a.user||"")===uf)&&(!af||String(a.action||"")===af)&&(!from||!d||d>=from)&&(!to||!d||d<=to);
+ });
+ const pages=Math.max(1,Math.ceil(filtered.length/auditPageSize));
+ auditPageNumber=Math.min(auditPageNumber,pages);
+ const slice=filtered.slice((auditPageNumber-1)*auditPageSize,auditPageNumber*auditPageSize);
+ const opts=(arr,selected)=>`<option value="">Semua</option>`+arr.map(v=>`<option ${v===selected?"selected":""} value="${esc(v)}">${esc(v)}</option>`).join("");
+ const rowsHtml=slice.map(a=>[esc(a.time||"-"),esc(a.user||"-"),esc(a.action||"-"),activityObjectCell(a)] );
+ return pageHead("Riwayat Aktivitas","Pantau jejak aktivitas pengguna dan perubahan data.")+
+ (auditServerError?`<section class="panel" style="border-left:4px solid #c58b35;padding:12px 16px"><strong>Audit server belum dapat dimuat.</strong><div class="muted">${esc(auditServerError)}. Catatan lama tetap ditampilkan.</div></section>`:`<div class="muted" style="margin:0 0 10px 2px;font-size:12px">Termasuk catatan aktivitas aplikasi dan catatan autentikasi dari server.</div>`)+
+ `<div class="grid metrics">
+ ${metric("Total Aktivitas",filtered.length,"Sesuai filter saat ini")}
+ ${metric("Pengguna Tercatat",new Set(filtered.map(a=>a.user)).size,"Identitas pada riwayat")}
+ ${metric("Jenis Aktivitas",new Set(filtered.map(a=>a.action)).size,"Kategori tindakan")}
+ ${metric("Halaman",`${auditPageNumber}/${pages}`,"Navigasi riwayat")}
+ </div>`+
+ `<section class="panel"><h3>Filter Audit Log</h3>
+ <div class="report-filter" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+ <div class="field"><label>Pencarian</label><input id="auditSearch" class="search" placeholder="Cari pengguna, aktivitas, objek..." value="${esc(q)}" oninput="auditPageNumber=1;renderAuditOnly()"></div>
+ <div class="field"><label>Pengguna</label><select id="auditUserFilter" onchange="auditPageNumber=1;renderAuditOnly()">${opts(users,uf)}</select></div>
+ <div class="field"><label>Aktivitas</label><select id="auditActionFilter" onchange="auditPageNumber=1;renderAuditOnly()">${opts(actions,af)}</select></div>
+ <div class="field"><label>Dari tanggal</label><input id="auditFrom" type="date" value="${esc(from)}" onchange="auditPageNumber=1;renderAuditOnly()"></div>
+ <div class="field"><label>Sampai tanggal</label><input id="auditTo" type="date" value="${esc(to)}" onchange="auditPageNumber=1;renderAuditOnly()"></div>
+ <div class="field"><label>Urutan waktu</label><select id="auditSortOrder" onchange="auditSortOrder=this.value;auditPageNumber=1;renderAuditOnly()"><option value="newest" ${auditSortOrder==="newest"?"selected":""}>Terbaru</option><option value="oldest" ${auditSortOrder==="oldest"?"selected":""}>Terlama</option></select></div>
+ <div class="field"><label>Baris per halaman</label><select id="auditPageSize" onchange="auditPageSize=Number(this.value)||10;auditPageNumber=1;renderAuditOnly()"><option ${auditPageSize===10?"selected":""}>10</option><option ${auditPageSize===25?"selected":""}>25</option><option ${auditPageSize===50?"selected":""}>50</option></select></div>
+ </div>
+ <div class="report-actions"><button class="btn secondary" onclick="resetAuditFilters()">Reset Filter</button><button class="btn" onclick="exportAuditCSV()">Ekspor CSV</button></div></section>`+
+ `<section class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>Catatan Aktivitas</h3><small class="muted">${filtered.length} catatan</small></div>${table(["Waktu","Pengguna","Aktivitas","Objek"],rowsHtml)}
+ <div class="report-actions" style="justify-content:flex-end;margin-top:14px"><button class="btn secondary" ${auditPageNumber<=1?"disabled":""} onclick="auditPageNumber--;renderAuditOnly()">Sebelumnya</button><span class="muted" style="padding:8px">Halaman ${auditPageNumber} dari ${pages}</span><button class="btn secondary" ${auditPageNumber>=pages?"disabled":""} onclick="auditPageNumber++;renderAuditOnly()">Berikutnya</button></div></section>`;
+}
+function renderAuditOnly(){const host=document.querySelector(".content");if(host)host.innerHTML=pages[currentPage]();}
+function resetAuditFilters(){["auditSearch","auditUserFilter","auditActionFilter","auditFrom","auditTo"].forEach(id=>{const e=document.getElementById(id);if(e)e.value=""});auditSortOrder="newest";auditPageNumber=1;renderAuditOnly()}
+function exportAuditCSV(){
+ if(currentRole!=="Owner")return toast("Ekspor audit hanya tersedia untuk Owner.");
+ const headers=["Waktu","Pengguna","Aktivitas","Objek"];
+ const q=(document.getElementById("auditSearch")?.value||"").toLowerCase().trim(),uf=document.getElementById("auditUserFilter")?.value||"",af=document.getElementById("auditActionFilter")?.value||"",from=document.getElementById("auditFrom")?.value||"",to=document.getElementById("auditTo")?.value||"";
+ const rows=getAuditRows().filter(a=>{const hay=[a.user,a.action,a.object,a.time].join(" ").toLowerCase();const m=String(a.time||"").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);const d=m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:"";return(!q||hay.includes(q))&&(!uf||String(a.user||"")===uf)&&(!af||String(a.action||"")===af)&&(!from||!d||d>=from)&&(!to||!d||d<=to)});
+ const csv=[headers,...rows.map(a=>[a.time,a.user,a.action,a.object])].map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+ const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="audit-log-toko-gumai-berlian.csv";a.click();URL.revokeObjectURL(url);toast("CSV Audit Log berhasil diekspor");
+}
+
+function purchasePage(){
+ return pageHead("Pembelian & Restock Supplier","Catat barang yang dibeli dari supplier dan tambahkan stok.",btn("+ Catat Pembelian / Restock","openPurchaseForm()"))+
+ panel("Stok Saat Ini",productTable())+
+ panel("Riwayat Pembelian Supplier",purchaseTable());
+}
+function purchaseTable(){
+ return table(["No. Pembelian","Tanggal","Supplier","Petugas","Jumlah Item","Total Modal","Status","Aksi"],
+ purchases.map(p=>[p.id,p.date,p.supplier,p.user,(p.items||[]).length,rupiah(p.total),status(p.status),btn("Lihat Detail",`viewPurchase('${p.id}')`,"secondary")]));
+}
+function transactionHistoryPage(){
+ return pageHead("Riwayat Transaksi","Riwayat penjualan pelanggan dan pembelian/restock dari supplier.")+
+ panel("Penjualan ke Pelanggan",`<div class="report-note">Invoice penjualan dapat dibuka kembali dan dicetak ulang oleh Admin maupun Owner.</div>`+
+ table(["Invoice","Tanggal","Kasir","Total","Metode","Status","Aksi"],sales.map(x=>[x.id,x.date,x.admin,rupiah(x.total),x.method,status(x.status),btn("Preview Invoice",`receipt('${x.id}')`,"secondary")])) )+
+ panel("Pembelian / Restock dari Supplier",purchaseTable());
+}
+function openPurchaseForm(){
+ if(!suppliers.length)return toast("Tambahkan data supplier terlebih dahulu");
+ const rows=products.map((p,i)=>`<div class="form-grid purchase-line"><div><b>${esc(p.name)}</b><div class="muted">${esc(p.sku)} · Stok ${p.stock}</div></div><input aria-label="Jumlah ${esc(p.name)}" type="number" min="0" step="1" value="0" name="qty_${i}"><input aria-label="Harga modal ${esc(p.name)}" type="number" min="0" value="${Number(p.cost)||0}" name="cost_${i}"></div>`).join("");
+ openModal("Catat Pembelian / Restock",`<form onsubmit="savePurchase(event)">
+ <div class="form-grid">${selectField("Supplier","supplier",suppliers.map(x=>x.name))}<div class="field"><label>Tanggal Pembelian</label><input type="date" name="date" value="${new Date().toISOString().slice(0,10)}" required></div></div>
+ <div class="report-note">Isi jumlah barang yang diterima dan harga modal per unit. Baris dengan jumlah 0 akan diabaikan.</div>
+ <div class="purchase-head"><b>Produk</b><b>Qty diterima</b><b>Harga modal/unit</b></div>${rows}
+ <div class="form-actions"><button class="btn">Simpan Pembelian & Tambah Stok</button><button type="button" class="btn secondary" onclick="closeModal()">Batal</button></div></form>`);
+}
+function savePurchase(e){
+ e.preventDefault();const f=new FormData(e.target),items=[];
+ products.forEach((p,i)=>{const qty=Number(f.get("qty_"+i)||0),cost=Number(f.get("cost_"+i)||0);if(qty>0){if(!Number.isInteger(qty)||qty<1||cost<0)throw new Error("Jumlah dan harga modal tidak valid");items.push({sku:p.sku,name:p.name,qty,cost,subtotal:qty*cost})}});
+ if(!items.length)return toast("Masukkan minimal satu barang yang diterima");
+ const supplier=String(f.get("supplier")||"");const total=items.reduce((a,x)=>a+x.subtotal,0);
+ items.forEach(it=>{const p=products.find(x=>x.sku===it.sku);p.stock+=it.qty;p.cost=it.cost});
+ const record={id:"PO-"+Date.now().toString().slice(-8),date:new Date(String(f.get("date"))+"T12:00:00").toLocaleDateString("id-ID"),supplier,user:currentUser?currentUser.name:currentRole,username:currentUser?currentUser.username:"",items,total,status:"Diterima"};
+ purchases.unshift(record);log("Pembelian / restock supplier",record.id);
+ if(!saveDatabase())return toast("Gagal menyimpan pembelian. Periksa penyimpanan browser.");
+ closeModal();render();toast("Pembelian tersimpan dan stok bertambah");
+}
+function viewPurchase(id){
+ const p=purchases.find(x=>x.id===id);if(!p)return toast("Data pembelian tidak ditemukan");
+ openModal("Detail Pembelian "+esc(p.id),`<div class="invoice-paper"><h2>TOKO GUMAI BERLIAN</h2><h3>Bukti Pembelian / Restock</h3><p>No: ${esc(p.id)}<br>Tanggal: ${esc(p.date)}<br>Supplier: ${esc(p.supplier)}<br>Petugas: ${esc(p.user)}</p>${table(["Barang","Qty","Harga Modal","Subtotal"],p.items.map(i=>[esc(i.name),i.qty,rupiah(i.cost),rupiah(i.subtotal)]))}<h3>Total: ${rupiah(p.total)}</h3><p>Status: ${esc(p.status)}</p></div><div class="form-actions"><button class="btn" onclick="printPurchase('${p.id}')">Cetak / Simpan PDF</button><button class="btn secondary" onclick="closeModal()">Tutup</button></div>`);
+}
+function printPurchase(id){
+ const p=purchases.find(x=>x.id===id);if(!p)return;
+ const w=window.open("","_blank");if(!w)return toast("Izinkan pop-up untuk mencetak");
+ w.document.write(`<html><head><title>${p.id}</title><style>body{font:14px Arial;padding:24px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #bbb;padding:8px;text-align:left}</style></head><body><h2>TOKO GUMAI BERLIAN</h2><h3>Bukti Pembelian / Restock</h3><p>${p.id}<br>${p.date}<br>Supplier: ${p.supplier}<br>Petugas: ${p.user}</p><table><tr><th>Barang</th><th>Qty</th><th>Harga Modal</th><th>Subtotal</th></tr>${p.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${rupiah(i.cost)}</td><td>${rupiah(i.subtotal)}</td></tr>`).join("")}</table><h3>Total: ${rupiah(p.total)}</h3></body></html>`);w.document.close();w.print();
+}
+function stockOutPage(){
+ return pageHead("Barang Keluar","Catat penyesuaian stok atau barang keluar non-penjualan.")+
+ panel("Barang",productTable())+panel("Riwayat Barang Keluar",table(["Tanggal","SKU","Barang","Qty","Petugas"],activity.filter(a=>a.action==="Barang keluar").map(a=>[a.time,a.sku||"—",a.name||a.object,a.qty||"—",a.user])));
+}
+function toISODate(value){if(!value)return "";if(value.includes("/")){let datePart=value.split(/[ ,]/)[0];let [d,m,y]=datePart.split("/");return `${y}-${m.padStart(2,"0")}-${d.padStart(2,"0")}`}return value.slice(0,10)}
+function reportDateInRange(value,start,end){let d=toISODate(value);return d>=start&&d<=end}
+function getReportData(){let start=document.getElementById("reportStart")?.value||"2026-12-01",end=document.getElementById("reportEnd")?.value||"2026-12-31";let selected=sales.filter(s=>s.status==="Selesai"&&reportDateInRange(s.date,start,end));let selectedExpenses=expenses.filter(e=>reportDateInRange(e.date,start,end));let omzet=selected.reduce((a,s)=>a+s.total,0);let hpp=selected.reduce((a,s)=>a+(s.items||[]).reduce((v,i)=>v+(Number(i.cost)||0)*i.qty,0),0);let hppComplete=selected.every(s=>(s.items||[]).length>0&&s.items.every(i=>Number.isFinite(Number(i.cost))));let expense=selectedExpenses.reduce((a,e)=>a+e.amount,0);let units=selected.reduce((a,s)=>a+(s.items||[]).reduce((v,i)=>v+i.qty,0),0);return {start,end,selected,selectedExpenses,omzet,hpp,hppComplete,gross:hppComplete?omzet-hpp:null,expense,net:hppComplete?omzet-hpp-expense:null,units}}
+function reportPage(){return pageHead("Rekap Penjualan & Pendapatan","Pilih periode untuk menghitung omzet, HPP, laba, dan pengeluaran. Laporan dapat dicetak atau disimpan sebagai PDF.")+`<section class="panel"><div class="report-filter"><div class="field"><label>Dari tanggal</label><input type="date" id="reportStart" value="2026-12-01"></div><div class="field"><label>Sampai tanggal</label><input type="date" id="reportEnd" value="2026-12-31"></div><div class="field"><label>Status transaksi</label><input value="Selesai" disabled></div><button class="btn" onclick="applyReportFilter()">Tampilkan Rekap</button></div><div class="report-note">Perhitungan hanya memasukkan transaksi berstatus Selesai. Omzet adalah total penjualan; laba kotor dihitung dari omzet dikurangi HPP; estimasi laba operasional dikurangi pengeluaran yang dicatat.</div></section><div id="reportResult">${reportResultHTML()}</div>`}
+function reportResultHTML(){let d=getReportData();let fmt=x=>rupiah(x);let hppText=d.hppComplete?fmt(d.hpp):"Belum lengkap";return `<div class="grid metrics report-kpi">${metric("Total Omzet",fmt(d.omzet),`${d.selected.length} transaksi selesai`)}${metric("Jumlah Barang Terjual",d.units,"Unit berdasarkan detail transaksi")}${metric("HPP",hppText,d.hppComplete?"Harga modal barang terjual":"Periksa detail HPP transaksi")}${metric("Pengeluaran",fmt(d.expense),`${d.selectedExpenses.length} catatan biaya`)}</div><div class="grid two-col"><section class="panel"><h3>Ringkasan Keuangan</h3>${table(["Komponen","Nominal"],[["Omzet Penjualan",fmt(d.omzet)],["Harga Pokok Penjualan (HPP)",hppText],["Laba Kotor",d.gross===null?"Belum dapat dihitung":fmt(d.gross)],["Pengeluaran Operasional",fmt(d.expense)],["Laba Operasional",d.net===null?"Belum dapat dihitung":fmt(d.net)]])}<p class="report-note">Laba operasional di sini merupakan estimasi sederhana: omzet − HPP − pengeluaran yang dicatat. Pajak, retur, biaya lain, dan penyesuaian belum diperhitungkan.</p></section><section class="panel"><h3>Informasi Periode</h3><div class="alert-item"><span>Periode laporan</span><b>${d.start} s.d. ${d.end}</b></div><div class="alert-item"><span>Transaksi selesai</span><b>${d.selected.length}</b></div><div class="alert-item"><span>Rata-rata transaksi</span><b>${fmt(d.selected.length?d.omzet/d.selected.length:0)}</b></div><div class="alert-item"><span>Metode pembayaran</span><b>${[...new Set(d.selected.map(s=>s.method))].join(", ")||"—"}</b></div></section></div>${panel("Detail Penjualan",table(["Invoice","Tanggal","Admin","Metode","Total"],d.selected.map(s=>[s.id,s.date,s.admin,s.method,fmt(s.total)])))}${panel("Detail Pengeluaran",table(["Tanggal","Kategori","Keterangan","Nominal"],d.selectedExpenses.map(e=>[e.date,e.category,esc(e.note),fmt(e.amount)])))}<div class="report-actions"><button class="btn" onclick="printSalesReport()">Cetak / Simpan PDF</button><button class="btn secondary" onclick="exportReportCSV()">Unduh CSV</button></div>`}
+function applyReportFilter(){let a=document.getElementById("reportStart").value,b=document.getElementById("reportEnd").value;if(!a||!b||a>b)return toast("Periksa rentang tanggal laporan");document.getElementById("reportResult").innerHTML=reportResultHTML()}
+function printSalesReport(){let d=getReportData(),fmt=rupiah;let rows=d.selected.map(s=>`<tr><td>${esc(s.id)}</td><td>${esc(s.date)}</td><td>${esc(s.admin)}</td><td>${esc(s.method)}</td><td>${fmt(s.total)}</td></tr>`).join("");let exp=d.selectedExpenses.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.category)}</td><td>${esc(e.note)}</td><td>${fmt(e.amount)}</td></tr>`).join("");let w=window.open("","_blank");if(!w)return toast("Izinkan pop-up browser untuk mencetak laporan");w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Rekap Penjualan - TOKO GUMAI BERLIAN</title><style>body{font:12px Arial,sans-serif;color:#222;margin:28px}h1{font-size:20px;margin:0;color:#123d35}h2{font-size:15px;margin:24px 0 8px}p{color:#555}.meta{margin:8px 0 20px}table{width:100%;border-collapse:collapse;margin:8px 0 18px}th,td{border:1px solid #ccc;padding:8px;text-align:left}th{background:#edf4ef}.num{text-align:right}.summary{width:70%;margin-left:auto}.note{font-size:10px;color:#555;line-height:1.5}@media print{button{display:none}}</style></head><body><h1>TOKO GUMAI BERLIAN</h1><b>REKAP PENJUALAN & PENDAPATAN</b><div class="meta">Periode: ${d.start} sampai ${d.end}<br>Dicetak: ${new Date().toLocaleString("id-ID")}</div><h2>Ringkasan Keuangan</h2><table class="summary"><tr><th>Komponen</th><th>Nominal</th></tr><tr><td>Omzet Penjualan</td><td>${fmt(d.omzet)}</td></tr><tr><td>HPP</td><td>${d.hppComplete?fmt(d.hpp):"Belum lengkap"}</td></tr><tr><td>Laba Kotor</td><td>${d.gross===null?"Belum dapat dihitung":fmt(d.gross)}</td></tr><tr><td>Pengeluaran Operasional</td><td>${fmt(d.expense)}</td></tr><tr><td>Laba Operasional</td><td>${d.net===null?"Belum dapat dihitung":fmt(d.net)}</td></tr></table><h2>Detail Penjualan</h2><table><tr><th>Invoice</th><th>Tanggal</th><th>Admin</th><th>Metode</th><th>Total</th></tr>${rows||"<tr><td colspan=5>Tidak ada transaksi pada periode ini.</td></tr>"}</table><h2>Detail Pengeluaran</h2><table><tr><th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th>Nominal</th></tr>${exp||"<tr><td colspan=4>Tidak ada pengeluaran pada periode ini.</td></tr>"}</table><p class="note">Catatan: laba operasional merupakan estimasi omzet dikurangi HPP dan pengeluaran tercatat. Angka tidak memasukkan pajak, retur, dan penyesuaian lain. Dokumen ini dihasilkan dari prototype demonstrasi.</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function exportReportCSV(){let d=getReportData(),rows=[["Invoice","Tanggal","Admin","Metode","Total"],...d.selected.map(s=>[s.id,s.date,s.admin,s.method,s.total])];let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");let blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`rekap-penjualan-${d.start}-${d.end}.csv`;a.click();URL.revokeObjectURL(url)}
+function posTiles(filter=""){return products.filter(p=>p.name.toLowerCase().includes(filter.toLowerCase())).map(p=>`<div class="product-tile"><strong>${esc(p.name)}</strong><small>${p.category} • Stok ${p.stock}</small><div class="price">${rupiah(p.price)}</div><button class="btn small" ${p.stock<=0?"disabled":""} onclick="addCart('${p.sku}')">Tambah</button></div>`).join("")}
+function filterPOS(q){document.getElementById("posProducts").innerHTML=posTiles(q)}
+function addCart(sku){let p=products.find(p=>p.sku===sku);if(!p||p.stock<=0)return toast("Stok tidak tersedia");let item=cart.find(i=>i.sku===sku);if(item){if(item.qty>=p.stock)return toast("Jumlah melebihi stok");item.qty++}else cart.push({sku,qty:1});render()}
+function cartTotal(){return cart.reduce((a,i)=>a+i.qty*products.find(p=>p.sku===i.sku).price,0)}
+function cartHTML(){return cart.length?cart.map(i=>{let p=products.find(p=>p.sku===i.sku);return `<div class="cart-line"><div><b>${esc(p.name)}</b><br><small>${i.qty} × ${rupiah(p.price)}</small></div><div><b>${rupiah(i.qty*p.price)}</b><br><button class="btn danger small" onclick="removeCart('${i.sku}')">Hapus</button></div></div>`}).join(""):`<p class="muted">Keranjang masih kosong.</p>`}
+function removeCart(sku){cart=cart.filter(i=>i.sku!==sku);render()}
+function checkout(){if(!cart.length)return toast("Keranjang masih kosong");let total=cartTotal();openModal("Konfirmasi Pembayaran",`<form onsubmit="completeSale(event)"><h2 style="color:var(--emerald)">${rupiah(total)}</h2><div class="field"><label>Metode Pembayaran</label><select name="method"><option>Tunai</option><option>QRIS</option><option>Transfer</option><option>Debit</option></select></div><div class="field"><label>Nominal Dibayar</label><input type="number" name="paid" value="${total}" min="${total}" required></div><div class="muted" style="font-size:11px;margin-bottom:12px">Prototype akan memeriksa nominal dan stok sebelum menyimpan transaksi demo.</div><button class="btn">Konfirmasi Pembayaran</button></form>`)}
+function completeSale(e){e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),total=cartTotal(),paid=+f.paid;if(paid<total)return toast("Pembayaran kurang");for(let i of cart){let p=products.find(p=>p.sku===i.sku);if(p.stock<i.qty)return toast("Stok berubah, periksa kembali")}cart.forEach(i=>products.find(p=>p.sku===i.sku).stock-=i.qty);let sale={id:"INV-"+String(Date.now()).slice(-7),date:new Date().toLocaleString("id-ID"),admin:currentUser?currentUser.name:"Admin",total,paid,change:paid-total,method:f.method,status:"Selesai",items:cart.map(i=>{let p=products.find(p=>p.sku===i.sku);return {sku:i.sku,name:p.name,qty:i.qty,price:p.price,cost:Number(p.cost)||0}})};sales.unshift(sale);log("Transaksi penjualan",sale.id);cart=[];if(!saveDatabase())return toast("Transaksi diproses, tetapi gagal disimpan. Segera backup/periksa browser.");closeModal();go("Riwayat Transaksi");receipt(sale.id);toast("Transaksi berhasil disimpan")}
+function receiptMarkup(s){let items=s.items||[],paid=Number.isFinite(Number(s.paid))?Number(s.paid):Number(s.total),change=Number.isFinite(Number(s.change))?Number(s.change):Math.max(0,paid-Number(s.total));return `<div class="invoice-paper"><header><div class="invoice-brand">TOKO GUMAI BERLIAN</div><div class="invoice-sub">INVOICE / BUKTI PEMBAYARAN</div></header><div class="invoice-meta"><div><span>Nomor Invoice</span><b>${esc(s.id)}</b></div><div><span>Tanggal Transaksi</span><b>${esc(s.date)}</b></div><div><span>Kasir</span><b>${esc(s.admin||"Admin")}</b></div><div><span>Status</span><b>${esc(s.status)}</b></div></div><table class="invoice-items"><thead><tr><th>Barang</th><th>Qty</th><th>Harga</th><th>Subtotal</th></tr></thead><tbody>${items.map(i=>`<tr><td>${esc(i.name||i.sku)}</td><td>${Number(i.qty)||0}</td><td>${rupiah(i.price)}</td><td>${rupiah((Number(i.qty)||0)*(Number(i.price)||0))}</td></tr>`).join("")||`<tr><td colspan="4">Detail barang tidak tersedia.</td></tr>`}</tbody></table><div class="invoice-totals"><div><span>Subtotal</span><b>${rupiah(s.total)}</b></div><div><span>Total Pembayaran</span><b>${rupiah(s.total)}</b></div><div><span>Metode Pembayaran</span><b>${esc(s.method||"—")}</b></div><div><span>Nominal Dibayar</span><b>${rupiah(paid)}</b></div><div class="invoice-grand"><span>Kembalian</span><b>${rupiah(change)}</b></div></div><footer>Terima kasih telah berbelanja di TOKO GUMAI BERLIAN.<br>Simpan invoice ini sebagai bukti transaksi.</footer></div>`}
+function receipt(id){let s=sales.find(s=>s.id===id);if(!s)return toast("Invoice tidak ditemukan");openModal("Detail Invoice",`<style>.invoice-paper{max-width:680px;margin:0 auto;color:#24332b}.invoice-brand{font-size:22px;font-weight:900;letter-spacing:1px;color:#123d35;text-align:center}.invoice-sub{text-align:center;font-size:11px;letter-spacing:1.5px;margin:3px 0 20px;color:#718078}.invoice-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:13px 0;border-top:1px solid #dce6de;border-bottom:1px solid #dce6de}.invoice-meta span,.invoice-totals span{display:block;color:#718078;font-size:11px}.invoice-meta b{font-size:12px}.invoice-items{width:100%;border-collapse:collapse;margin:18px 0}.invoice-items th,.invoice-items td{border-bottom:1px solid #e1e9e3;padding:9px 6px;text-align:left;font-size:11px}.invoice-items th{background:#edf4ef}.invoice-totals{max-width:330px;margin-left:auto}.invoice-totals>div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:12px}.invoice-totals b{text-align:right}.invoice-grand{border-top:2px solid #123d35;margin-top:5px;padding-top:10px!important;font-size:14px!important;color:#123d35}.invoice-paper footer{text-align:center;border-top:1px dashed #b9c9bd;margin-top:22px;padding-top:14px;font-size:11px;color:#718078}@media(max-width:520px){.invoice-meta{grid-template-columns:1fr 1fr}.invoice-items th,.invoice-items td{font-size:10px;padding:7px 3px}}</style>${receiptMarkup(s)}<div class="report-actions" style="justify-content:center;margin-top:18px"><button class="btn" onclick="printInvoice('${esc(s.id)}')">Cetak / Simpan PDF</button><button class="btn secondary" onclick="closeModal()">Tutup</button></div>`)}
+function printInvoice(id){let s=sales.find(s=>s.id===id);if(!s)return toast("Invoice tidak ditemukan");let w=window.open("","_blank");if(!w)return toast("Izinkan pop-up browser untuk mencetak invoice");w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Invoice ${esc(s.id)} - TOKO GUMAI BERLIAN</title><style>body{font:12px Arial,sans-serif;color:#24332b;margin:28px}.invoice-paper{max-width:720px;margin:auto}.invoice-brand{text-align:center;font-size:23px;font-weight:900;letter-spacing:1px;color:#123d35}.invoice-sub{text-align:center;font-size:11px;letter-spacing:1.5px;margin:3px 0 20px;color:#718078}.invoice-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:13px 0;border-top:1px solid #dce6de;border-bottom:1px solid #dce6de}.invoice-meta span,.invoice-totals span{display:block;color:#718078;font-size:11px}.invoice-meta b{font-size:12px}.invoice-items{width:100%;border-collapse:collapse;margin:18px 0}.invoice-items th,.invoice-items td{border-bottom:1px solid #e1e9e3;padding:9px 6px;text-align:left;font-size:11px}.invoice-items th{background:#edf4ef}.invoice-totals{max-width:330px;margin-left:auto}.invoice-totals>div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:12px}.invoice-grand{border-top:2px solid #123d35;margin-top:5px;padding-top:10px!important;font-size:14px!important;color:#123d35}.invoice-paper footer{text-align:center;border-top:1px dashed #b9c9bd;margin-top:22px;padding-top:14px;font-size:11px;color:#718078}@media print{body{margin:15mm}}</style></head><body>${receiptMarkup(s)}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function adminApi(action,data={}){return authRequest(action,data)}
+function adminManagementPage(){
+ let rows=[];
+ try{rows=adminApi("admin-list",{}).users||[];}catch(e){return pageHead("Manajemen Admin","Kelola akun pengguna operasional")+panel("Gagal memuat akun",`<p>${esc(e.message)}</p>`)}
+ admins=rows;
+ return pageHead("Manajemen Admin","Kelola akun login Admin: tambah, ubah nama, nonaktifkan, dan reset password",btn("+ Tambah Admin","addAdmin()"))+
+ panel("Daftar Akun Admin",table(["Nama","Username","Status","Aksi"],rows.map(u=>[esc(u.name),esc(u.username),status(u.status),`${btn("Edit Nama",`editAdmin('${esc(u.username)}')`,"secondary")} ${btn(u.status==="Aktif"?"Nonaktifkan":"Aktifkan",`toggleAdmin('${esc(u.username)}','${u.status}')`,"secondary")} ${btn("Reset Password",`resetAdminPassword('${esc(u.username)}')`,"secondary")}`])))+
+ `<p class="report-note">Akun nonaktif tidak dapat login. Username bersifat tetap setelah akun dibuat. Password disimpan dalam bentuk hash, bukan teks biasa.</p>`;
+}
+function addAdmin(){
+ if(currentRole!=="Owner")return toast("Akses ditolak.");
+ openModal("Tambah Akun Admin",`<form onsubmit="createAdmin(event)">${field("Nama Lengkap","name")}${field("Username","username","","text","minlength=4 maxlength=30 pattern=[a-z0-9._-]+")}${field("Password Awal (minimal 8 karakter)","password","","password","minlength=8")}${field("Konfirmasi Password","confirm","","password","minlength=8")}<div class="form-actions"><button class="btn">Buat Akun</button><button type="button" class="btn secondary" onclick="closeModal()">Batal</button></div></form>`);
+}
+function createAdmin(e){e.preventDefault();let f=Object.fromEntries(new FormData(e.target));if(f.password!==f.confirm)return toast("Konfirmasi password tidak sama.");try{adminApi("admin-create",{name:f.name,username:f.username,password:f.password});closeModal();render();toast("Akun Admin berhasil dibuat.");}catch(err){toast(err.message)}}
+function editAdmin(username){let u=admins.find(x=>x.username===username);if(!u)return;openModal("Ubah Nama Admin",`<form onsubmit="updateAdmin(event,'${esc(username)}')">${field("Nama Lengkap","name",u.name)}<div class="form-actions"><button class="btn">Simpan Perubahan</button><button type="button" class="btn secondary" onclick="closeModal()">Batal</button></div></form>`)}
+function updateAdmin(e,username){e.preventDefault();let name=new FormData(e.target).get("name");try{adminApi("admin-update",{username,name});closeModal();render();toast("Nama Admin diperbarui.");}catch(err){toast(err.message)}}
+function toggleAdmin(username,current){let next=current==="Aktif"?"Nonaktif":"Aktif";if(!confirm(`Ubah status ${username} menjadi ${next}?`))return;try{adminApi("admin-status",{username,status:next});render();toast(`Akun ${username} sekarang ${next}.`)}catch(err){toast(err.message)}}
+function resetAdminPassword(username){openModal("Reset Password Admin",`<form onsubmit="resetAdminPasswordSubmit(event,'${esc(username)}')"><p>Atur password baru untuk <b>${esc(username)}</b>.</p>${field("Password Baru (minimal 8 karakter)","password","","password","minlength=8")}${field("Konfirmasi Password","confirm","","password","minlength=8")}<div class="form-actions"><button class="btn">Simpan Password</button><button type="button" class="btn secondary" onclick="closeModal()">Batal</button></div></form>`)}
+function resetAdminPasswordSubmit(e,username){e.preventDefault();let f=Object.fromEntries(new FormData(e.target));if(f.password!==f.confirm)return toast("Konfirmasi password tidak sama.");try{adminApi("admin-reset-password",{username,password:f.password});closeModal();toast("Password berhasil diperbarui.");}catch(err){toast(err.message)}}
+function refreshCsrfToken(){
+ const xhr=new XMLHttpRequest();xhr.open("GET","api/auth.php?action=csrf",false);xhr.setRequestHeader("Accept","application/json");xhr.send(null);
+ let result={};try{result=JSON.parse(xhr.responseText||"{}")}catch(_){}
+ if(xhr.status<200||xhr.status>=300||!result.csrfToken)throw new Error(result.error||"Gagal mengambil token keamanan.");
+ csrfTokenValue=result.csrfToken;return csrfTokenValue;
+}
+function authRequest(action,body=null){
+ if(body!==null&&!csrfTokenValue)refreshCsrfToken();
+ const xhr=new XMLHttpRequest();xhr.open(body!==null?"POST":"GET","api/auth.php?action="+action,false);
+ xhr.setRequestHeader("Accept","application/json");
+ if(body!==null){xhr.setRequestHeader("Content-Type","application/json");xhr.setRequestHeader("X-CSRF-Token",csrfTokenValue);}
+ xhr.send(body!==null?JSON.stringify(body):null);let result={};try{result=JSON.parse(xhr.responseText||"{}")}catch(_){}
+ if(xhr.status<200||xhr.status>=300)throw new Error(result.error||"Autentikasi gagal");return result;
+}
+function enterApplication(user){
+ currentUser=user;currentRole=user.role;
+ const loaded=loadDatabase();
+ if(!loaded && apiConnected){toast("Database belum tersedia atau gagal dimuat.");return;}
+ currentPage=currentRole==="Admin"?"Dashboard":"Dashboard Owner";
+ document.getElementById("loginView").classList.add("hidden");
+ document.getElementById("appView").classList.remove("hidden");
+ document.getElementById("rolePill").textContent=currentRole.toUpperCase()+" · "+user.username.toUpperCase();
+ document.getElementById("avatar").textContent=(user.name||user.username).charAt(0).toUpperCase();
+ render();
+}
+let currentUser=null;
+document.getElementById("loginForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ try{
+  refreshCsrfToken();
+  const user=authRequest("login",{username:document.getElementById("username").value,password:document.getElementById("password").value}).user;
+  enterApplication(user);
+ }catch(err){toast(err.message);}
+});
+document.getElementById("logoutBtn").addEventListener("click",()=>{
+ try{authRequest("logout",{});}catch(err){console.error(err)}
+ csrfTokenValue="";currentUser=null;cart=[];document.getElementById("appView").classList.add("hidden");document.getElementById("loginView").classList.remove("hidden");
+ document.getElementById("password").value="";
+});
+</script>
+</body></html>
+<!-- write-test -->
+    

@@ -1,0 +1,16 @@
+{
+    "status": "live",
+    "prepared_at": "2026-12-14T14:07:23+07:00",
+    "prepared_by": "owner",
+    "backup_file": "backups/pre_go_live_20261214_140723_database.json",
+    "audit_archive": "backups/pre_go_live_20261214_140723_audit.json",
+    "users_backup": "backups/pre_go_live_20261214_140723_users.json",
+    "cleared_counts": {
+        "transaksi": 4,
+        "pembelian": 2,
+        "pengeluaran": 2,
+        "aktivitas_lokal": 9
+    },
+    "activated_at": "2026-12-14T14:07:35+07:00",
+    "activated_by": "owner"
+}

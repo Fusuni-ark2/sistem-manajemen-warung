@@ -1,0 +1,281 @@
+{
+    "schema": "toko-gumai-berlian",
+    "version": 1,
+    "exportedAt": "2026-12-14T07:10:32.524Z",
+    "products": [
+        {
+            "sku": "BRG-001",
+            "name": "Beras Premium 5kg",
+            "category": "Sembako",
+            "cost": 58000,
+            "price": 68000,
+            "stock": 41,
+            "min": 10
+        },
+        {
+            "sku": "BRG-002",
+            "name": "Minyak Goreng 1L",
+            "category": "Sembako",
+            "cost": 15500,
+            "price": 18500,
+            "stock": 15,
+            "min": 10
+        },
+        {
+            "sku": "BRG-003",
+            "name": "Gula Pasir 1kg",
+            "category": "Sembako",
+            "cost": 14500,
+            "price": 17000,
+            "stock": 17,
+            "min": 10
+        },
+        {
+            "sku": "BRG-004",
+            "name": "Mi Instan",
+            "category": "Makanan",
+            "cost": 2800,
+            "price": 3500,
+            "stock": 119,
+            "min": 20
+        },
+        {
+            "sku": "BRG-005",
+            "name": "Air Mineral 600ml",
+            "category": "Minuman",
+            "cost": 3000,
+            "price": 4000,
+            "stock": 65,
+            "min": 15
+        },
+        {
+            "sku": "BRG-006",
+            "name": "Kopi Sachet",
+            "category": "Minuman",
+            "cost": 1500,
+            "price": 2000,
+            "stock": 95,
+            "min": 20
+        },
+        {
+            "sku": "BRG-007",
+            "name": "Sapu",
+            "category": "Kebutuhan Rumah",
+            "cost": 18000,
+            "price": 23000,
+            "stock": 24,
+            "min": 5
+        }
+    ],
+    "categories": [
+        "Sembako",
+        "Makanan",
+        "Minuman",
+        "Kebutuhan Rumah"
+    ],
+    "suppliers": [
+        {
+            "code": "SUP-001",
+            "name": "CV Sumber Rezeki",
+            "phone": "0812-xxx",
+            "address": "Lahat"
+        },
+        {
+            "code": "SUP-002",
+            "name": "PT Niaga Makmur",
+            "phone": "0813-xxx",
+            "address": "Palembang"
+        }
+    ],
+    "expenses": [],
+    "admins": [
+        {
+            "username": "admin01",
+            "name": "Admin 01",
+            "role": "Admin",
+            "status": "Aktif"
+        },
+        {
+            "username": "admin02",
+            "name": "Admin 02",
+            "role": "Admin",
+            "status": "Aktif"
+        },
+        {
+            "username": "admin03",
+            "name": "winter",
+            "role": "Admin",
+            "status": "Aktif"
+        }
+    ],
+    "sales": [
+        {
+            "id": "INV-2232508",
+            "date": "14/12/2026, 14.10.32",
+            "admin": "Admin 01",
+            "total": 58500,
+            "paid": 100000,
+            "change": 41500,
+            "method": "Tunai",
+            "status": "Selesai",
+            "items": [  
+                {
+                    "sku": "BRG-003",
+                    "name": "Gula Pasir 1kg",
+                    "qty": 1,
+                    "price": 17000,
+                    "cost": 14500
+                },
+                {
+                    "sku": "BRG-007",
+                    "name": "Sapu",
+                    "qty": 1,
+                    "price": 23000,
+                    "cost": 18000
+                },
+                {
+                    "sku": "BRG-002",
+                    "name": "Minyak Goreng 1L",
+                    "qty": 1,
+                    "price": 18500,
+                    "cost": 15500
+                }
+            ]
+        },
+        {
+            "id": "INV-001",
+            "date": "09/12/2026 09:15",
+            "admin": "Admin 01",
+            "total": 185000,
+            "method": "Tunai",
+            "status": "Selesai",
+            "items": [
+                {
+                    "sku": "BRG-001",
+                    "name": "Beras Premium 5kg",
+                    "qty": 2,
+                    "price": 68000,
+                    "cost": 58000
+                },
+                {
+                    "sku": "BRG-002",
+                    "name": "Minyak Goreng 1L",
+                    "qty": 1,
+                    "price": 18500,
+                    "cost": 15500
+                },
+                {
+                    "sku": "BRG-004",
+                    "name": "Mi Instan",
+                    "qty": 3,
+                    "price": 3500,
+                    "cost": 2800
+                },
+                {
+                    "sku": "BRG-005",
+                    "name": "Air Mineral 600ml",
+                    "qty": 5,
+                    "price": 4000,
+                    "cost": 3000
+                }
+            ]
+        },
+        {
+            "id": "INV-002",
+            "date": "09/12/2026 10:20",
+            "admin": "Admin 01",
+            "total": 92500,
+            "method": "QRIS",
+            "status": "Selesai",
+            "items": [
+                {
+                    "sku": "BRG-001",
+                    "name": "Beras Premium 5kg",
+                    "qty": 1,
+                    "price": 68000,
+                    "cost": 58000
+                },
+                {
+                    "sku": "BRG-004",
+                    "name": "Mi Instan",
+                    "qty": 7,
+                    "price": 3500,
+                    "cost": 2800
+                }
+            ]
+        },
+        {
+            "id": "INV-003",
+            "date": "09/12/2026 11:04",
+            "admin": "Admin 02",
+            "total": 310000,
+            "method": "Transfer",
+            "status": "Selesai",
+            "items": [
+                {
+                    "sku": "BRG-001",
+                    "name": "Beras Premium 5kg",
+                    "qty": 3,
+                    "price": 68000,
+                    "cost": 58000
+                },
+                {
+                    "sku": "BRG-002",
+                    "name": "Minyak Goreng 1L",
+                    "qty": 4,
+                    "price": 18500,
+                    "cost": 15500
+                },
+                {
+                    "sku": "BRG-004",
+                    "name": "Mi Instan",
+                    "qty": 8,
+                    "price": 3500,
+                    "cost": 2800
+                },
+                {
+                    "sku": "BRG-005",
+                    "name": "Air Mineral 600ml",
+                    "qty": 1,
+                    "price": 4000,
+                    "cost": 3000
+                }
+            ]
+        }
+    ],
+    "purchases": [
+        {
+            "id": "PO-32123644",
+            "date": "14/12/2026",
+            "supplier": "CV Sumber Rezeki",
+            "user": "Owner",
+            "username": "owner",
+            "items": [
+                {
+                    "sku": "BRG-007",
+                    "name": "Sapu",
+                    "qty": 15,
+                    "cost": 18000,
+                    "subtotal": 270000
+                }
+            ],
+            "total": 270000,
+            "status": "Diterima"
+        }
+    ],
+    "activity": [
+        {
+            "time": "14/12/2026, 14.10.32",
+            "user": "Admin 01 (admin01)",
+            "action": "Transaksi penjualan",
+            "object": "INV-2232508"
+        },
+        {
+            "time": "14/12/2026, 14.08.43",
+            "user": "Owner (owner)",
+            "action": "Pembelian / restock supplier",
+            "object": "PO-32123644"
+        }
+    ],
+    "_revision": 12
+}

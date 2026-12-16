@@ -1,0 +1,211 @@
+[
+    {
+        "id": "e7c52003d20e9fcaff25b504",
+        "timestamp": "2026-12-14T14:07:23+07:00",
+        "time": "14/12/2026, 14.07.23",
+        "user": "Owner (owner)",
+        "username": "owner",
+        "role": "Owner",
+        "action": "Initial Setup: persiapan data",
+        "object": "Backup dibuat; transaksi/pembelian/pengeluaran demo dikosongkan.",
+        "source": "server"
+    },
+    {
+        "id": "ece0eb247d9a68df9ea62ada",
+        "timestamp": "2026-12-14T14:07:35+07:00",
+        "time": "14/12/2026, 14.07.35",
+        "user": "Owner (owner)",
+        "username": "owner",
+        "role": "Owner",
+        "action": "Go-Live diaktifkan",
+        "object": "Initial Setup dikunci.",
+        "source": "server"
+    },
+    {
+        "id": "b4766b51a0f5cf2bcabe9def",
+        "timestamp": "2026-12-14T14:08:43+07:00",
+        "time": "14/12/2026, 14.08.43",
+        "user": "Owner (owner)",
+        "username": "owner",
+        "role": "Owner",
+        "action": "Penyimpanan data",
+        "object": "database.json · revisi 9",
+        "source": "server"
+    },
+    {
+        "id": "181d840c56161df95754e9ea",
+        "timestamp": "2026-12-14T14:08:43+07:00",
+        "time": "14/12/2026, 14.08.43",
+        "user": "Owner (owner)",
+        "username": "owner",
+        "role": "Owner",
+        "action": "Penyimpanan data",
+        "object": "database.json · revisi 10",
+        "source": "server"
+    },
+    {
+        "id": "c7b8fd3b20783b775767717b",
+        "timestamp": "2026-12-14T14:08:58+07:00",
+        "time": "14/12/2026, 14.08.58",
+        "user": "Owner (owner)",
+        "username": "owner",
+        "role": "Owner",
+        "action": "Logout",
+        "object": "Sesi autentikasi",
+        "source": "server"
+    },
+    {
+        "id": "ff9d883a1a5af97d09a7a422",
+        "timestamp": "2026-12-14T14:09:07+07:00",
+        "time": "14/12/2026, 14.09.07",
+        "user": "admin01 (admin01)",
+        "username": "admin01",
+        "role": "Unknown",
+        "action": "Login gagal",
+        "object": "Percobaan autentikasi",
+        "source": "server"
+    },
+    {
+        "id": "c4d04806b5718c18afc4f25d",
+        "timestamp": "2026-12-14T14:09:20+07:00",
+        "time": "14/12/2026, 14.09.20",
+        "user": "admin01 (admin01)",
+        "username": "admin01",
+        "role": "Unknown",
+        "action": "Login gagal",
+        "object": "Percobaan autentikasi",
+        "source": "server"
+    },
+    {
+        "id": "12b5a16295c078a39a13f4b4",
+        "timestamp": "2026-12-14T14:09:32+07:00",
+        "time": "14/12/2026, 14.09.32",
+        "user": "Owner (owner)",
+        "username": "owner",
+        "role": "Owner",
+        "action": "Login berhasil",
+        "object": "Sesi autentikasi",
+        "source": "server"
+    },
+    {
+        "id": "e0072b39367c80cb0a3a2590",
+        "timestamp": "2026-12-14T14:09:47+07:00",
+        "time": "14/12/2026, 14.09.47",
+        "user": "Owner (owner)",
+        "username": "owner",
+        "role": "Owner",
+        "action": "Reset password Admin",
+        "object": "admin01",
+        "source": "server"
+    },
+    {
+        "id": "b8a71b0606d8400c6b9d0668",
+        "timestamp": "2026-12-14T14:09:58+07:00",
+        "time": "14/12/2026, 14.09.58",
+        "user": "Owner (owner)",
+        "username": "owner",
+        "role": "Owner",
+        "action": "Reset password Admin",
+        "object": "admin02",
+        "source": "server"
+    },
+    {
+        "id": "7b602c3dd70a2752f67251ee",
+        "timestamp": "2026-12-14T14:10:01+07:00",
+        "time": "14/12/2026, 14.10.01",
+        "user": "Owner (owner)",
+        "username": "owner",
+        "role": "Owner",
+        "action": "Logout",
+        "object": "Sesi autentikasi",
+        "source": "server"
+    },
+    {
+        "id": "0a09416b45dd34f51ab04130",
+        "timestamp": "2026-12-14T14:10:09+07:00",
+        "time": "14/12/2026, 14.10.09",
+        "user": "Admin 01 (admin01)",
+        "username": "admin01",
+        "role": "Admin",
+        "action": "Login berhasil",
+        "object": "Sesi autentikasi",
+        "source": "server"
+    },
+    {
+        "id": "1acecfa0636f06e4eeed5984",
+        "timestamp": "2026-12-14T14:10:32+07:00",
+        "time": "14/12/2026, 14.10.32",
+        "user": "Admin 01 (admin01)",
+        "username": "admin01",
+        "role": "Admin",
+        "action": "Penyimpanan data",
+        "object": "database.json · revisi 11",
+        "source": "server"
+    },
+    {
+        "id": "0c9d04daed80b7a9cf28ab5f",
+        "timestamp": "2026-12-14T14:10:32+07:00",
+        "time": "14/12/2026, 14.10.32",
+        "user": "Admin 01 (admin01)",
+        "username": "admin01",
+        "role": "Admin",
+        "action": "Penyimpanan data",
+        "object": "database.json · revisi 12",
+        "source": "server"
+    },
+    {
+        "id": "45b9015144b77839bd4aef87",
+        "timestamp": "2026-12-14T14:12:50+07:00",
+        "time": "14/12/2026, 14.12.50",
+        "user": "Admin 01 (admin01)",
+        "username": "admin01",
+        "role": "Admin",
+        "action": "Logout",
+        "object": "Sesi autentikasi",
+        "source": "server"
+    },
+    {
+        "id": "d839e33babeb79704858e5b1",
+        "timestamp": "2026-12-14T14:12:57+07:00",
+        "time": "14/12/2026, 14.12.57",
+        "user": "own (own)",
+        "username": "own",
+        "role": "Unknown",
+        "action": "Login gagal",
+        "object": "Percobaan autentikasi",
+        "source": "server"
+    },
+    {
+        "id": "58b1bc04bf6a071f4a4dc330",
+        "timestamp": "2026-12-14T14:13:06+07:00",
+        "time": "14/12/2026, 14.13.06",
+        "user": "Owner (owner)",
+        "username": "owner",
+        "role": "Owner",
+        "action": "Login berhasil",
+        "object": "Sesi autentikasi",
+        "source": "server"
+    },
+    {
+        "id": "f81a33591bc94f1feb69a419",
+        "timestamp": "2026-12-14T14:45:33+07:00",
+        "time": "14/12/2026, 14.45.33",
+        "user": "Owner (owner)",
+        "username": "owner",
+        "role": "Owner",
+        "action": "Login berhasil",
+        "object": "Sesi autentikasi",
+        "source": "server"
+    },
+    {
+        "id": "47a34405b5424ea9e4a5cc85",
+        "timestamp": "2026-12-14T15:00:01+07:00",
+        "time": "14/12/2026, 15.00.01",
+        "user": "Owner (owner)",
+        "username": "owner",
+        "role": "Owner",
+        "action": "Login berhasil",
+        "object": "Sesi autentikasi",
+        "source": "server"
+    }
+]

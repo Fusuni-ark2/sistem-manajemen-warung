@@ -1,0 +1,26 @@
+{
+    "admin01": {
+        "name": "Admin 01",
+        "role": "Admin",
+        "status": "Aktif",
+        "hash": "$2y$12$14UIvzNsBk.N7JPjATywoelhe5urVAHcXJzeP3AaAnesARb5PpnDy"
+    },
+    "admin02": {
+        "name": "Admin 02",
+        "role": "Admin",
+        "status": "Aktif",
+        "hash": "$2y$12$/MDdEmpMbQnOu4bI0ts.iODLRHWBCqKKtvvTCnLNij19GSlet/.1i"
+    },
+    "owner": {
+        "name": "Owner",
+        "role": "Owner",
+        "status": "Aktif",
+        "hash": "$2y$12$tUN0ZWpm7JauCvp7RAFIQexyal2oVSnCtRMF6vKBd9/adcer.oZs."
+    },
+    "admin03": {
+        "name": "winter",
+        "role": "Admin",
+        "status": "Aktif",
+        "hash": "$2y$10$3EEMPzqwttTEyTUnaA/ujO53lrEa4phN.1AB.SN23F85q8HzSrQG6"
+    }
+}
