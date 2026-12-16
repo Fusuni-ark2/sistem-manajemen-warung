@@ -86,3 +86,4 @@ Status setup disimpan pada `data/setup_state.json`. Jangan menghapus atau mengub
 
 **Catatan:** sistem masih menggunakan penyimpanan JSON dan cocok untuk prototipe/penggunaan lokal terbatas. Untuk operasional bisnis yang kritis, rencanakan migrasi ke database relasional dan mekanisme backup terjadwal di luar server aplikasi.
 
+ya di bantu AI juga sih hehe
